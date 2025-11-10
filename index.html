@@ -1,0 +1,609 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Plano de Ação – 90 Dias (Interativo)</title>
+  <style>
+    :root{
+      --bg:#0b0f17; --panel:#0f1420; --ink:#e8eefc; --muted:#9bb0d6; --line:#1e2740; --brand:#2a62ff;
+      --ok:#2ecc71; --warn:#f1c40f; --risk:#e67e22; --danger:#e74c3c;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font:14px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    header{position:sticky;top:0;z-index:5;background:rgba(11,15,23,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+    .bar{display:flex;gap:14px;align-items:center;justify-content:space-between;padding:14px 20px;max-width:1200px;margin:0 auto}
+    .bar h1{font-size:18px;margin:0}
+    nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;border:1px solid transparent}
+    nav a:hover{border-color:var(--line);color:var(--ink)}
+    main{max-width:1200px;margin:24px auto;padding:0 20px 40px}
+    .section{margin:18px 0 28px}
+    .h2{font-weight:700;font-size:16px;margin:0 0 12px}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+    .grid{display:grid;gap:12px}
+    .g2{grid-template-columns:repeat(2,1fr)}
+    .g3{grid-template-columns:repeat(3,1fr)}
+    .g4{grid-template-columns:repeat(4,1fr)}
+    .lbl{font-size:12px;color:var(--muted);margin-bottom:6px}
+    input, select, textarea{width:100%; padding:10px 12px; border-radius:10px; border:1px solid var(--line); background:#0b1120; color:var(--ink)}
+    textarea{min-height:80px}
+    .pill{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
+    .btn{display:inline-flex;align-items:center;gap:8px;background:var(--brand);color:#fff;border:none;border-radius:999px;height:36px;padding:0 14px;cursor:pointer}
+    .btn.ghost{background:transparent;border:1px solid var(--brand);color:#cfe0ff}
+    .row{display:flex;gap:10px;flex-wrap:wrap}
+    .hint{color:var(--muted);font-size:12px}
+    .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+    .kpi{background:var(--panel);border:1px dashed var(--line);border-radius:14px;padding:14px}
+    .kpi b{display:block;font-size:22px;margin-top:6px}
+    details{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);margin-bottom:10px}
+    summary{cursor:pointer;padding:12px 14px;background:rgba(255,255,255,.02);font-weight:600}
+    .blk{padding:14px;border-top:1px solid var(--line)}
+    table{width:100%;border-collapse:collapse}
+    th,td{border:1px solid var(--line);padding:8px;text-align:left}
+    th{background:#111833}
+    .legend{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 12px}
+    .tag{padding:2px 8px;border-radius:999px;border:1px solid var(--line);font-size:12px;color:var(--muted)}
+    .tag.ok{border-color:var(--ok);color:#b7f4cc}
+    .tag.warn{border-color:var(--warn);color:#ffeaa7}
+    .tag.risk{border-color:var(--risk);color:#ffd2b3}
+    .tag.danger{border-color:var(--danger);color:#ffb3b3}
+    .cols{display:grid;grid-template-columns:2fr 1fr;gap:14px}
+    .foot{margin-top:16px;display:flex;gap:10px;flex-wrap:wrap}
+    .muted{color:var(--muted)}
+    .badge{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:#cfe0ff}
+    .sep{height:10px}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+    .small{font-size:12px}
+    .center{text-align:center}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="bar">
+      <h1>Plano de Ação – 90 Dias</h1>
+      <nav>
+        <a href="#parametros">Parâmetros</a>
+        <a href="#alavancas">Alavancas & Estratégias</a>
+        <a href="#acoes">Plano de Ações</a>
+        <a href="#semanal">Acompanhamento</a>
+        <a href="#painel">Painel</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PARÂMETROS DO CICLO -->
+    <section id="parametros" class="section">
+      <div class="h2">Parâmetros do Ciclo</div>
+      <div class="card grid g3">
+        <div>
+          <div class="lbl">Empresa</div>
+          <input id="empresa" placeholder="Nome da empresa"/>
+        </div>
+        <div>
+          <div class="lbl">Responsável (Mentor)</div>
+          <input id="mentor" placeholder="Seu nome"/>
+        </div>
+        <div>
+          <div class="lbl">Período</div>
+          <div class="row">
+            <input id="inicio" type="date" style="width:46%"/>
+            <input id="fim" type="date" style="width:46%"/>
+          </div>
+        </div>
+        <div>
+          <div class="lbl">Dia do Acompanhamento</div>
+          <select id="weekday">
+            <option value="1">Segunda</option>
+            <option value="2" selected>Terça</option>
+            <option value="3">Quarta</option>
+            <option value="4">Quinta</option>
+            <option value="5">Sexta</option>
+            <option value="6">Sábado</option>
+            <option value="0">Domingo</option>
+          </select>
+        </div>
+        <div class="grid" style="grid-column:1 / -1">
+          <div class="lbl">Observações gerais</div>
+          <textarea id="obs_gerais" placeholder="Notas do ciclo, critérios gerais etc."></textarea>
+        </div>
+      </div>
+      <div class="foot toolbar">
+        <button class="btn" onclick="gerarSemanas()">Gerar 13 semanas</button>
+        <span class="hint">As semanas são geradas com base em Início/Fim + Dia do acompanhamento</span>
+      </div>
+    </section>
+
+    <!-- ALAVANCAS & ESTRATÉGIAS -->
+    <section id="alavancas" class="section">
+      <div class="h2">Alavancas de Crescimento</div>
+      <div class="card">
+        <div class="toolbar">
+          <span class="badge">Despesas Fixas</span>
+          <span class="badge">Margem de Contribuição</span>
+          <span class="badge">Ticket Médio</span>
+          <span class="badge">Frequência de Compra</span>
+          <span class="badge">Nº de Clientes</span>
+        </div>
+        <div class="sep"></div>
+        <div class="toolbar">
+          <select id="novaAlavanca">
+            <option value="Despesas Fixas">Despesas Fixas</option>
+            <option value="Margem de Contribuição">Margem de Contribuição</option>
+            <option value="Ticket Médio">Ticket Médio</option>
+            <option value="Frequência de Compra">Frequência de Compra</option>
+            <option value="Nº de Clientes">Nº de Clientes</option>
+          </select>
+          <input id="novaEstrategia" placeholder="Nome da estratégia"/>
+          <button class="btn" onclick="adicionarEstrategia()">+ Adicionar Estratégia</button>
+          <span class="hint">Estratégias são adicionadas dentro da alavanca escolhida</span>
+        </div>
+      </div>
+
+      <div id="alavancasWrap">
+        <!-- Sections for each lever will be created dynamically -->
+      </div>
+    </section>
+
+    <!-- PLANO DE AÇÃO (visão consolidada) -->
+    <section id="acoes" class="section">
+      <div class="h2">Plano de Ação (consolidado por estratégia)</div>
+      <div id="acoesWrap"></div>
+    </section>
+
+    <!-- ACOMPANHAMENTO SEMANAL -->
+    <section id="semanal" class="section">
+      <div class="h2">Acompanhamento Semanal</div>
+      <div class="card">
+        <table id="semanasTable">
+          <thead>
+            <tr>
+              <th>Data</th><th>Alavanca</th><th>Estratégia</th><th>% Conclusão</th>
+              <th>Andamento</th><th>Avanços</th><th>Obstáculos</th><th>Próximas Ações</th><th>Status</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PAINEL -->
+    <section id="painel" class="section">
+      <div class="h2">Painel de Controle</div>
+      <div class="grid g3">
+        <div class="card">
+          <div class="lbl">Total de Estratégias</div>
+          <div id="k_strat" style="font-size:28px;font-weight:800">0</div>
+          <div class="hint">Distribuídas nas 5 alavancas</div>
+        </div>
+        <div class="card">
+          <div class="lbl">Total de Ações</div>
+          <div id="k_actions" style="font-size:28px;font-weight:800">0</div>
+          <div class="hint">Concluídas / Em andamento / Atrasadas / Em risco</div>
+        </div>
+        <div class="card">
+          <div class="lbl">Progresso Médio (manual)</div>
+          <div class="hint">Use a tabela semanal para registrar % por estratégia</div>
+        </div>
+      </div>
+      <div class="foot toolbar">
+        <button class="btn" onclick="exportarJSON()">Exportar JSON</button>
+        <button class="btn ghost" onclick="window.print()">Imprimir / PDF</button>
+        <span class="hint">Os dados permanecem no navegador. Nenhum envio a servidores.</span>
+      </div>
+    </section>
+  </main>
+
+  <template id="alavancaTpl">
+    <details open class="alavanca">
+      <summary><span class="alv-nome"></span> • <span class="muted strat-count">0 estratégias</span></summary>
+      <div class="blk">
+        <div class="grid g4 card">
+          <div>
+            <div class="lbl">KPI da Alavanca</div>
+            <input class="alv-kpi" placeholder="Ex: Despesa Fixa (R$), MC%, Ticket (R$)"/>
+          </div>
+          <div>
+            <div class="lbl">Linha de Base</div>
+            <input class="alv-base" placeholder="Ex: R$ 75.000"/>
+          </div>
+          <div>
+            <div class="lbl">Meta do Ciclo</div>
+            <input class="alv-meta" placeholder="Ex: –10% | +5p.p. | R$"/>
+          </div>
+          <div>
+            <div class="lbl">Unidade</div>
+            <input class="alv-un" placeholder="% | R$ | un"/>
+          </div>
+        </div>
+        <div class="foot">
+          <span class="hint">Adicione estratégias específicas abaixo</span>
+        </div>
+        <div class="estrategias"></div>
+      </div>
+    </details>
+  </template>
+
+  <template id="estrategiaTpl">
+    <div class="card estrategia">
+      <div class="row" style="justify-content:space-between">
+        <div style="flex:1">
+          <div class="lbl">Estratégia</div>
+          <input class="est-nome" placeholder="Ex: Renegociação de contratos-chave"/>
+        </div>
+        <div style="min-width:220px">
+          <div class="lbl">Gestor Responsável</div>
+          <input class="est-gestor" placeholder="Nome"/>
+        </div>
+      </div>
+      <div class="grid g4" style="margin-top:10px">
+        <div>
+          <div class="lbl">KPI Principal</div>
+          <input class="est-kpi" placeholder="Ex: Despesa Fixa (R$), MC%"/>
+        </div>
+        <div>
+          <div class="lbl">Linha de Base</div>
+          <input class="est-base" placeholder="Ex: R$ 75.000"/>
+        </div>
+        <div>
+          <div class="lbl">Meta do Ciclo</div>
+          <input class="est-meta" placeholder="Ex: –6% | +5p.p."/>
+        </div>
+        <div>
+          <div class="lbl">Unidade do KPI</div>
+          <input class="est-un" placeholder="% | R$ | un"/>
+        </div>
+      </div>
+      <div class="grid g2" style="margin-top:10px">
+        <div>
+          <div class="lbl">Critério de Sucesso</div>
+          <input class="est-sucesso" placeholder="Ex: Meta atingida até a semana 8"/>
+        </div>
+        <div>
+          <div class="lbl">Observações</div>
+          <input class="est-obs" placeholder="Notas relevantes"/>
+        </div>
+      </div>
+      <div class="foot toolbar">
+        <button class="btn" onclick="adicionarAcao(this)">+ Adicionar Ação</button>
+        <button class="btn ghost" onclick="removerEstrategia(this)">Remover Estratégia</button>
+      </div>
+      <div class="table-wrap">
+        <table class="table-acoes">
+          <thead>
+            <tr>
+              <th>Ação</th><th>Responsável</th><th>Prioridade</th><th>Início</th><th>Prazo</th><th>KPI Relacionado</th><th>Meta Parcial</th><th>Indicador de Sucesso</th><th>Status</th><th></th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </template>
+
+  <template id="acaoRowTpl">
+    <tr>
+      <td><input placeholder="Descrever ação"/></td>
+      <td><input placeholder="Responsável"/></td>
+      <td>
+        <select>
+          <option>Alta</option><option selected>Média</option><option>Baixa</option>
+        </select>
+      </td>
+      <td><input type="date"/></td>
+      <td><input type="date"/></td>
+      <td><input placeholder="KPI"/></td>
+      <td><input placeholder="Meta"/></td>
+      <td><input placeholder="Indicador de sucesso"/></td>
+      <td>
+        <select>
+          <option>Não iniciado</option>
+          <option selected>Em andamento</option>
+          <option>Concluído</option>
+          <option>Em risco</option>
+          <option>Atrasado</option>
+        </select>
+      </td>
+      <td><button class="btn ghost small" onclick="this.closest('tr').remove();refreshPainel()">Remover</button></td>
+    </tr>
+  </template>
+
+  <script>
+    const alavancasFixas = ["Despesas Fixas","Margem de Contribuição","Ticket Médio","Frequência de Compra","Nº de Clientes"];
+    const alavancasWrap = document.getElementById('alavancasWrap');
+    const alavancaTpl = document.getElementById('alavancaTpl');
+    const estrategiaTpl = document.getElementById('estrategiaTpl');
+    const acaoRowTpl = document.getElementById('acaoRowTpl');
+    const acoesWrap = document.getElementById('acoesWrap');
+
+    // Estado em memória
+    const state = {
+      parametros: { empresa:"", mentor:"", inicio:"", fim:"", weekday:"2", obs_gerais:"" },
+      alavancas: {},
+      semanas: []
+    };
+
+    function initAlavancas(){
+      alavancasWrap.innerHTML = "";
+      state.alavancas = {};
+      alavancasFixas.forEach(nome => {
+        const node = alavancaTpl.content.cloneNode(true);
+        const root = node.querySelector('details');
+        root.querySelector('.alv-nome').textContent = nome;
+        state.alavancas[nome] = { kpi:"", base:"", meta:"", un:"", estrategias:[] };
+        // bind inputs
+        root.querySelector('.alv-kpi').addEventListener('input', e => { state.alavancas[nome].kpi = e.target.value; });
+        root.querySelector('.alv-base').addEventListener('input', e => { state.alavancas[nome].base = e.target.value; });
+        root.querySelector('.alv-meta').addEventListener('input', e => { state.alavancas[nome].meta = e.target.value; });
+        root.querySelector('.alv-un').addEventListener('input', e => { state.alavancas[nome].un = e.target.value; });
+        alavancasWrap.appendChild(node);
+      });
+      refreshPainel();
+    }
+
+    function getAlavancaRoot(nome){
+      const all = alavancasWrap.querySelectorAll('details.alavanca');
+      for(const det of all){
+        const n = det.querySelector('.alv-nome').textContent;
+        if(n === nome) return det;
+      }
+      return null;
+    }
+
+    function adicionarEstrategia(){
+      const nomeAlavanca = document.getElementById('novaAlavanca').value;
+      const estNomeInicial = document.getElementById('novaEstrategia').value.trim();
+      const root = getAlavancaRoot(nomeAlavanca);
+      if(!root) return;
+      const estNode = estrategiaTpl.content.cloneNode(true);
+      const estEl = estNode.querySelector('.estrategia');
+      root.querySelector('.estrategias').appendChild(estNode);
+
+      const idx = state.alavancas[nomeAlavanca].estrategias.length;
+      const estState = { nome:estNomeInicial, gestor:"", kpi:"", base:"", meta:"", un:"", sucesso:"", obs:"", acoes:[], alavanca:nomeAlavanca };
+      state.alavancas[nomeAlavanca].estrategias.push(estState);
+
+      // bind inputs
+      const inputs = root.querySelectorAll('.estrategias .estrategia');
+      const current = inputs[inputs.length-1];
+      current.querySelector('.est-nome').value = estNomeInicial;
+      current.querySelector('.est-nome').addEventListener('input', e => { estState.nome = e.target.value; refreshPainel(); });
+      current.querySelector('.est-gestor').addEventListener('input', e => { estState.gestor = e.target.value; });
+      current.querySelector('.est-kpi').addEventListener('input', e => { estState.kpi = e.target.value; });
+      current.querySelector('.est-base').addEventListener('input', e => { estState.base = e.target.value; });
+      current.querySelector('.est-meta').addEventListener('input', e => { estState.meta = e.target.value; });
+      current.querySelector('.est-un').addEventListener('input', e => { estState.un = e.target.value; });
+      current.querySelector('.est-sucesso').addEventListener('input', e => { estState.sucesso = e.target.value; });
+      current.querySelector('.est-obs').addEventListener('input', e => { estState.obs = e.target.value; });
+
+      // atualizar contagem
+      const countEl = root.querySelector('.strat-count');
+      const estCount = state.alavancas[nomeAlavanca].estrategias.length;
+      countEl.textContent = estCount + (estCount === 1 ? " estratégia" : " estratégias");
+
+      // render no consolidado
+      renderConsolidado();
+      refreshPainel();
+    }
+
+    function removerEstrategia(btn){
+      const estCard = btn.closest('.estrategia');
+      const alvDetails = btn.closest('details.alavanca');
+      const alvNome = alvDetails.querySelector('.alv-nome').textContent;
+      const idx = Array.from(alvDetails.querySelectorAll('.estrategia')).indexOf(estCard);
+      if(idx >= 0){
+        state.alavancas[alvNome].estrategias.splice(idx,1);
+        estCard.remove();
+        alvDetails.querySelector('.strat-count').textContent =
+          state.alavancas[alvNome].estrategias.length + (state.alavancas[alvNome].estrategias.length===1? " estratégia":" estratégias");
+        renderConsolidado();
+        refreshPainel();
+      }
+    }
+
+    function adicionarAcao(btn){
+      const estCard = btn.closest('.estrategia');
+      const alvDetails = btn.closest('details.alavanca');
+      const alvNome = alvDetails.querySelector('.alv-nome').textContent;
+      const idx = Array.from(alvDetails.querySelectorAll('.estrategia')).indexOf(estCard);
+      const estState = state.alavancas[alvNome].estrategias[idx];
+      const tbody = estCard.querySelector('.table-acoes tbody');
+      const row = acaoRowTpl.content.cloneNode(true);
+      tbody.appendChild(row);
+      const newRow = tbody.lastElementChild;
+      const cells = newRow.querySelectorAll('td');
+
+      function readRow(){
+        return {
+          acao: cells[0].querySelector('input').value || "",
+          responsavel: cells[1].querySelector('input').value || "",
+          prioridade: cells[2].querySelector('select').value || "",
+          inicio: cells[3].querySelector('input').value || "",
+          prazo: cells[4].querySelector('input').value || "",
+          kpi: cells[5].querySelector('input').value || "",
+          meta: cells[6].querySelector('input').value || "",
+          indicador: cells[7].querySelector('input').value || "",
+          status: cells[8].querySelector('select').value || ""
+        };
+      }
+
+      // bind updates
+      cells.forEach((td, i)=>{
+        const field = (i in {0:1,1:1,5:1,6:1,7:1}) ? 'input' : (i in {2:1,8:1} ? 'select' : (i in {3:1,4:1} ? 'input' : null));
+        if(!field) return;
+        const el = td.querySelector(field);
+        el.addEventListener('input', ()=>{
+          estState.acoes = Array.from(tbody.querySelectorAll('tr')).map(tr => {
+            const tds = tr.querySelectorAll('td');
+            return {
+              acao: tds[0].querySelector('input').value || "",
+              responsavel: tds[1].querySelector('input').value || "",
+              prioridade: tds[2].querySelector('select').value || "",
+              inicio: tds[3].querySelector('input').value || "",
+              prazo: tds[4].querySelector('input').value || "",
+              kpi: tds[5].querySelector('input').value || "",
+              meta: tds[6].querySelector('input').value || "",
+              indicador: tds[7].querySelector('input').value || "",
+              status: tds[8].querySelector('select').value || ""
+            };
+          });
+          refreshPainel();
+        });
+        if(el.tagName === 'SELECT'){
+          el.addEventListener('change', ()=>{
+            estState.acoes = Array.from(tbody.querySelectorAll('tr')).map(tr => {
+              const tds = tr.querySelectorAll('td');
+              return {
+                acao: tds[0].querySelector('input').value || "",
+                responsavel: tds[1].querySelector('input').value || "",
+                prioridade: tds[2].querySelector('select').value || "",
+                inicio: tds[3].querySelector('input').value || "",
+                prazo: tds[4].querySelector('input').value || "",
+                kpi: tds[5].querySelector('input').value || "",
+                meta: tds[6].querySelector('input').value || "",
+                indicador: tds[7].querySelector('input').value || "",
+                status: tds[8].querySelector('select').value || ""
+              };
+            });
+            refreshPainel();
+          });
+        }
+      });
+
+      // snapshot inicial
+      estState.acoes = Array.from(tbody.querySelectorAll('tr')).map(tr => {
+        const tds = tr.querySelectorAll('td');
+        return {
+          acao: tds[0].querySelector('input').value || "",
+          responsavel: tds[1].querySelector('input').value || "",
+          prioridade: tds[2].querySelector('select').value || "",
+          inicio: tds[3].querySelector('input').value || "",
+          prazo: tds[4].querySelector('input').value || "",
+          kpi: tds[5].querySelector('input').value || "",
+          meta: tds[6].querySelector('input').value || "",
+          indicador: tds[7].querySelector('input').value || "",
+          status: tds[8].querySelector('select').value || ""
+        };
+      });
+      refreshPainel();
+    }
+
+    function renderConsolidado(){
+      acoesWrap.innerHTML = '';
+      Object.entries(state.alavancas).forEach(([alvNome, alv])=>{
+        alv.estrategias.forEach((est, idx)=>{
+          const card = document.createElement('div');
+          card.className = 'card';
+          card.innerHTML = `
+            <div class="lbl">Estratégia</div>
+            <div><b>${est.nome || '(sem nome)'}</b> <span class="muted">• ${alvNome}</span></div>
+            <table style="margin-top:10px">
+              <thead>
+                <tr>
+                  <th>Ação</th><th>Responsável</th><th>Prioridade</th><th>Início</th><th>Prazo</th><th>KPI</th><th>Meta Parcial</th><th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${(est.acoes||[]).map(a=>`
+                  <tr>
+                    <td>${a.acao||''}</td><td>${a.responsavel||''}</td><td>${a.prioridade||''}</td>
+                    <td>${a.inicio||''}</td><td>${a.prazo||''}</td><td>${a.kpi||''}</td><td>${a.meta||''}</td><td>${a.status||''}</td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          `;
+          acoesWrap.appendChild(card);
+        });
+      });
+    }
+
+    function gerarSemanas(){
+      const tbody = document.querySelector('#semanasTable tbody');
+      tbody.innerHTML = '';
+      const inicio = new Date(document.getElementById('inicio').value);
+      const fim = new Date(document.getElementById('fim').value);
+      const weekday = parseInt(document.getElementById('weekday').value, 10); // 0=Dom..6=Sáb
+      if(isNaN(inicio) || isNaN(fim)) return;
+      let d = new Date(inicio);
+      while(d.getDay() !== weekday){ d.setDate(d.getDate()+1); }
+      let i=0;
+      state.semanas = [];
+      while(d <= fim && i<13){
+        const tr = document.createElement('tr');
+        tr.innerHTML = `
+          <td>${d.toISOString().slice(0,10)}</td>
+          <td><select>${alavancasFixas.map(a=>`<option>${a}</option>`).join('')}</select></td>
+          <td><input placeholder="Estratégia"/></td>
+          <td><input type="number" min="0" max="100" placeholder="0-100"/></td>
+          <td><select><option>OK</option><option>Atraso</option><option>Risco</option></select></td>
+          <td><input placeholder="Principais avanços"/></td>
+          <td><input placeholder="Obstáculos"/></td>
+          <td><input placeholder="Próximas ações"/></td>
+          <td><select>
+            <option>Não iniciado</option><option>Em andamento</option><option>Concluído</option><option>Em risco</option><option>Atrasado</option>
+          </select></td>
+        `;
+        tbody.appendChild(tr);
+        d.setDate(d.getDate()+7); i++;
+      }
+    }
+
+    function refreshPainel(){
+      // total estratégias
+      let totalE = 0, totalA = 0;
+      Object.values(state.alavancas).forEach(alv => {
+        totalE += alv.estrategias.length;
+        alv.estrategias.forEach(est => totalA += (est.acoes||[]).length);
+      });
+      document.getElementById('k_strat').textContent = totalE;
+      document.getElementById('k_actions').textContent = totalA;
+      renderConsolidado();
+    }
+
+    function coletarSemanas(){
+      const rows = document.querySelectorAll('#semanasTable tbody tr');
+      const arr = [];
+      rows.forEach(r => {
+        const tds = r.querySelectorAll('td');
+        arr.push({
+          data: tds[0].textContent,
+          alavanca: tds[1].querySelector('select').value,
+          estrategia: tds[2].querySelector('input').value || "",
+          conclusao: tds[3].querySelector('input').value || "",
+          andamento: tds[4].querySelector('select').value || "",
+          avancos: tds[5].querySelector('input').value || "",
+          obstaculos: tds[6].querySelector('input').value || "",
+          proximas: tds[7].querySelector('input').value || "",
+          status: tds[8].querySelector('select').value || ""
+        });
+      });
+      return arr;
+    }
+
+    function exportarJSON(){
+      // parâmetros
+      state.parametros.empresa = document.getElementById('empresa').value || "";
+      state.parametros.mentor  = document.getElementById('mentor').value || "";
+      state.parametros.inicio  = document.getElementById('inicio').value || "";
+      state.parametros.fim     = document.getElementById('fim').value || "";
+      state.parametros.weekday = document.getElementById('weekday').value || "";
+      state.parametros.obs_gerais = document.getElementById('obs_gerais').value || "";
+
+      // semanas
+      state.semanas = coletarSemanas();
+
+      // download
+      const blob = new Blob([JSON.stringify(state, null, 2)], {type: 'application/json'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'plano_acao_90_dias.json';
+      a.click();
+    }
+
+    // Inicializa as 5 alavancas fixas
+    initAlavancas();
+  </script>
+</body>
+</html>
